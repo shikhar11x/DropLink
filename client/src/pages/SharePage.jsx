@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import Brand from '../components/Brand.jsx';
 import ThemeToggle from '../components/ThemeToggle.jsx';
 import DropZone from '../components/DropZone.jsx';
 import QrCard from '../components/QrCard.jsx';
@@ -11,8 +12,8 @@ import { uploadFile, deleteFile, errorText } from '../services/api.js';
 function Shell({ children }) {
   return (
     <main className="mx-auto max-w-2xl space-y-5 px-4 py-8">
-      <header className="flex items-center justify-between">
-        <Link to="/" className="text-xl font-semibold tracking-tight">Drop<span className="text-indigo-500">Link</span></Link>
+      <header className="rise flex items-center justify-between">
+        <Brand />
         <ThemeToggle />
       </header>
       {children}
