@@ -1,4 +1,12 @@
-const BASE = '/api/shares';
+const apiOrigin = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+
+if (!apiOrigin) {
+  throw new Error(
+    'VITE_API_URL is missing. Set it to your backend URL in Vercel, or copy client/.env.example to client/.env.local for local development.',
+  );
+}
+
+const BASE = `${apiOrigin}/api/shares`;
 
 const MESSAGES = {
   forbidden: 'You are not allowed to do that',

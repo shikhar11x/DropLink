@@ -6,6 +6,5 @@ export default defineConfig({
   server: {
     host: true, // reachable from phones on the same Wi-Fi
     port: 5173,
-    proxy: { '/api': 'http://localhost:4100', '/socket.io': { target: 'http://localhost:4100', ws: true } },
   },
 });

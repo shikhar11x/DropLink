@@ -56,6 +56,16 @@ flowchart LR
 
 In Docker Compose, Nginx serves the frontend and proxies API requests to Express. MongoDB stores share and file metadata; uploaded file contents are stored on the server's file volume.
 
+### Live deployment
+
+| Component | Hosting | URL / configuration |
+|---|---|---|
+| Frontend | [Vercel](https://vercel.com/) | [droplink11x.vercel.app](https://droplink11x.vercel.app) |
+| Backend API | [Render](https://render.com/) | [droplink-backend-vrss.onrender.com](https://droplink-backend-vrss.onrender.com) |
+| Database | [MongoDB Atlas](https://www.mongodb.com/atlas/database) | Connection string is supplied to Render through the `MONGODB_URI` environment variable. |
+
+The deployed frontend sends API requests directly to the Render backend. Vercel's `VITE_API_URL` is set to `https://droplink-backend-vrss.onrender.com`; the backend's `CLIENT_ORIGIN` must allow `https://droplink11x.vercel.app`. Keep the Atlas connection string private and configure it only in Render.
+
 ### Stack
 
 | Area | Technology |
@@ -120,17 +130,20 @@ $env:PORT = "4100"
 npm run dev
 ```
 
-The Vite development proxy expects the API on port `4100`. MongoDB should be reachable at `mongodb://127.0.0.1:27017/droplink` (the server's default connection string).
+The frontend connects directly to the API origin configured by `VITE_API_URL`. MongoDB should be reachable at `mongodb://127.0.0.1:27017/droplink` (the server's default connection string).
 
 **Terminal 3 — Frontend**
 
-```bash
+```powershell
 cd client
+Copy-Item .env.example .env.local
 npm ci
 npm run dev
 ```
 
-Open **[http://localhost:5173](http://localhost:5173)**. Vite proxies `/api` requests to the local API.
+The example config points to `http://localhost:4100`. For another backend, set `VITE_API_URL` to that backend's origin in `.env.local`.
+
+Open **[http://localhost:5173](http://localhost:5173)**. The frontend sends API requests to the origin configured by `VITE_API_URL`.
 
 ### Tests and production build
 
@@ -175,7 +188,7 @@ Docker Compose supplies sensible local defaults. Set environment variables befor
 | `MAX_STORAGE_MB` | `2048` | Maximum active file storage |
 | `MONGODB_URI` | Compose: `mongodb://mongo:27017/droplink` | MongoDB connection string |
 
-For local API development, set `PORT=4100` so it matches the Vite proxy. Never commit real credentials or secret values.
+For local API development, set `PORT=4100` and configure the frontend's `VITE_API_URL` to `http://localhost:4100`. Never commit real credentials or secret values.
 
 ## Project layout
 
