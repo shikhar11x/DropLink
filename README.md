@@ -66,6 +66,8 @@ In Docker Compose, Nginx serves the frontend and proxies API requests to Express
 
 The deployed frontend sends API requests directly to the Render backend. Vercel's `VITE_API_URL` is set to `https://droplink-backend-vrss.onrender.com`. The backend allows both `http://localhost:5173` and `https://droplink11x.vercel.app`; `CLIENT_ORIGIN` can add environment-specific origins. Keep the Atlas connection string private and configure it only in Render.
 
+For Vercel deployments, set the project **Root Directory** to `client`, where [`vercel.json`](client/vercel.json) rewrites `/s/:shareId` to `/index.html`. This lets generated share links open directly and continue working after a browser refresh.
+
 ### Stack
 
 | Area | Technology |
