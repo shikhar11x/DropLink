@@ -1,0 +1,2 @@
+﻿{"level":30,"time":1795766364089,"service":"droplink-server","port":4100,"storageDir":"/data/files","msg":"droplink server listening"}
+{"level":30,"time":1795766364103,"service":"droplink-server","msg":"mongodb connected"}

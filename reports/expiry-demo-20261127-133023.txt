@@ -1,0 +1,70 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261127133023
+Username: BLAZE\11shi
+RunAs User: BLAZE\11shi
+Configuration Name: 
+Machine: BLAZE (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File scripts\demo-expiry.ps1
+Process ID: 36032
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+== Starting stack with FILE_TTL_MINUTES=2 (working dir: D:\Projects\DropLink-DevOps)
+
+== Upload and immediate download
+[PASS] expiresAt minus uploadedAt (seconds) (expected 120, got 120)
+[PASS] download before expiry (expected 200, got 200)
+[PASS] physical file exists in volume (expected True, got True)
+
+== Access control
+[PASS] delete without token (expected 403, got 403)
+[PASS] delete with wrong token (expected 403, got 403)
+[PASS] download with wrong share id (expected 404, got 404)
+
+== Owner manual delete (second file)
+[PASS] owner delete (expected 204, got 204)
+[PASS] download after owner delete (expected 410, got 410)
+[PASS] deleted file removed from volume (expected False, got False)
+
+== Restarting server container
+  waiting for API (502)...
+[PASS] download after server restart (still within TTL) (expected 200, got 200)
+
+== Waiting 120s for expiry
+
+== After expiry
+[PASS] download after expiry (expected 410, got 410)
+[PASS] expired file removed from volume (expected False, got False)
+[PASS] share info status (expected expired, got expired)
+
+== Restoring default TTL (60 min)
+
+== Summary
+
+Check                                            Expected  Actual Result
+-----                                            --------  ------ ------
+expiresAt minus uploadedAt (seconds)                  120     120 PASS  
+download before expiry                                200     200 PASS  
+physical file exists in volume                       True    True PASS  
+delete without token                                  403     403 PASS  
+delete with wrong token                               403     403 PASS  
+download with wrong share id                          404     404 PASS  
+owner delete                                          204     204 PASS  
+download after owner delete                           410     410 PASS  
+deleted file removed from volume                    False   False PASS  
+download after server restart (still within TTL)      200     200 PASS  
+download after expiry                                 410     410 PASS  
+expired file removed from volume                    False   False PASS  
+share info status                                 expired expired PASS
+**********************
+Windows PowerShell transcript end
+End time: 20261127133241
+**********************
