@@ -7,4 +7,4 @@ coverage/
 data/
 *.log
 *.tfstate*
-.terraform/
+.terraform/out.jpg
