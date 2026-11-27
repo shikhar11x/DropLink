@@ -1,9 +1,42 @@
+name: droplink
 services:
   mongo:
     image: mongo:7
     restart: unless-stopped
-    command: ["--wiredTigerCacheSizeGB", "0.25"]   # keeps RAM low on an 8 GB machine
+    command: ["--wiredTigerCacheSizeGB", "0.25"]
     ports: ["127.0.0.1:27017:27017"]
     volumes: [mongo_data:/data/db]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  server:
+    build: { context: .., dockerfile: docker/server.Dockerfile }
+    image: droplink-server:local
+    restart: unless-stopped
+    depends_on: { mongo: { condition: service_healthy } }
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/droplink
+      CLIENT_ORIGIN: http://localhost:8080
+      FILE_TTL_MINUTES: ${FILE_TTL_MINUTES:-60}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-100}
+      MAX_STORAGE_MB: ${MAX_STORAGE_MB:-2048}
+    volumes: [droplink_files:/data/files]
+    mem_limit: 512m
+    expose: ["4100"]
+
+  client:
+    build: { context: .., dockerfile: docker/client.Dockerfile }
+    image: droplink-client:local
+    restart: unless-stopped
+    depends_on: { server: { condition: service_healthy } }
+    ports: ["8080:80"]
+    mem_limit: 64m
+
 volumes:
   mongo_data:
+  droplink_files:
