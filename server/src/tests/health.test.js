@@ -5,6 +5,29 @@ import { createApp } from '../app.js';
 const app = createApp();
 
 describe('probes and metrics', () => {
+  it.each(['http://localhost:5173', 'https://droplink11x.vercel.app'])(
+    'allows CORS preflight from %s',
+    async (origin) => {
+      const res = await request(app)
+        .options('/api/shares')
+        .set('Origin', origin)
+        .set('Access-Control-Request-Method', 'POST')
+        .set('Access-Control-Request-Headers', 'content-type,x-owner-token');
+
+      expect(res.status).toBe(204);
+      expect(res.headers['access-control-allow-origin']).toBe(origin);
+      expect(res.headers['access-control-allow-methods']).toContain('POST');
+      expect(res.headers['access-control-allow-headers']).toContain('x-owner-token');
+    },
+  );
+  it('does not allow unlisted origins', async () => {
+    const res = await request(app)
+      .options('/api/shares')
+      .set('Origin', 'https://not-droplink.example')
+      .set('Access-Control-Request-Method', 'POST');
+
+    expect(res.headers['access-control-allow-origin']).toBeUndefined();
+  });
   it('GET /healthz returns 200', async () => {
     const res = await request(app).get('/healthz');
     expect(res.status).toBe(200);

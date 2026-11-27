@@ -16,7 +16,7 @@ export function createApp({ fileService, store, limits = config.limits } = {}) {
   app.set('trust proxy', 1);
 
   app.use(helmet());
-  app.use(cors({ origin: config.clientOrigin, methods: ['GET', 'POST', 'DELETE'], allowedHeaders: ['Content-Type', 'x-owner-token'], exposedHeaders: ['Content-Disposition'] }));
+  app.use(cors({ origin: config.clientOrigins, methods: ['GET', 'POST', 'DELETE'], allowedHeaders: ['Content-Type', 'x-owner-token'], exposedHeaders: ['Content-Disposition'] }));
   app.use(express.json({ limit: '10kb' }));
   app.use(pinoHttp({ logger, autoLogging: { ignore: (req) => ['/healthz', '/readyz', '/metrics'].includes(req.url) } }));
 

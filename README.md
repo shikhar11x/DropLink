@@ -64,7 +64,7 @@ In Docker Compose, Nginx serves the frontend and proxies API requests to Express
 | Backend API | [Render](https://render.com/) | [droplink-backend-vrss.onrender.com](https://droplink-backend-vrss.onrender.com) |
 | Database | [MongoDB Atlas](https://www.mongodb.com/atlas/database) | Connection string is supplied to Render through the `MONGODB_URI` environment variable. |
 
-The deployed frontend sends API requests directly to the Render backend. Vercel's `VITE_API_URL` is set to `https://droplink-backend-vrss.onrender.com`; the backend's `CLIENT_ORIGIN` must allow `https://droplink11x.vercel.app`. Keep the Atlas connection string private and configure it only in Render.
+The deployed frontend sends API requests directly to the Render backend. Vercel's `VITE_API_URL` is set to `https://droplink-backend-vrss.onrender.com`. The backend allows both `http://localhost:5173` and `https://droplink11x.vercel.app`; `CLIENT_ORIGIN` can add environment-specific origins. Keep the Atlas connection string private and configure it only in Render.
 
 ### Stack
 
@@ -186,6 +186,7 @@ Docker Compose supplies sensible local defaults. Set environment variables befor
 | `FILE_TTL_MINUTES` | `60` | File lifetime after upload |
 | `MAX_UPLOAD_MB` | `100` | Maximum size of one upload |
 | `MAX_STORAGE_MB` | `2048` | Maximum active file storage |
+| `CLIENT_ORIGIN` | `http://localhost:5173,https://droplink11x.vercel.app` | Additional comma-separated origins allowed by CORS |
 | `MONGODB_URI` | Compose: `mongodb://mongo:27017/droplink` | MongoDB connection string |
 
 For local API development, set `PORT=4100` and configure the frontend's `VITE_API_URL` to `http://localhost:4100`. Never commit real credentials or secret values.

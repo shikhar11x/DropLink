@@ -17,7 +17,7 @@ const fileService = createFileService({ repo: createMongoRepo(), store, clock: s
 bindStorageGauges(() => fileService.totals().catch(() => ({ files: 0, bytes: 0 })), config.limits.maxStorageBytes);
 
 const server = http.createServer(createApp({ fileService, store, limits: config.limits }));
-const io = new Server(server, { cors: { origin: config.clientOrigin } }); // rooms + signaling arrive in a later phase
+const io = new Server(server, { cors: { origin: config.clientOrigins } }); // rooms + signaling arrive in a later phase
 
 let worker;
 async function connectMongo() {

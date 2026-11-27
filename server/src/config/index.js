@@ -6,12 +6,14 @@ const int = (v, d) => {
   return Number.isFinite(n) && n > 0 ? n : d;
 };
 const list = (v, d) => (v ?? d).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+const origins = (v) => (v ?? '').split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
+const defaultClientOrigins = ['http://localhost:5173', 'https://droplink11x.vercel.app'];
 
 export const config = Object.freeze({
   env: process.env.NODE_ENV || 'development',
   port: int(process.env.PORT, 4000),
   mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/droplink',
-  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  clientOrigins: [...new Set([...defaultClientOrigins, ...origins(process.env.CLIENT_ORIGIN)])],
   logLevel: process.env.LOG_LEVEL || 'info',
   rateLimit: {
     windowMs: int(process.env.RATE_LIMIT_WINDOW_MS, 60000),
