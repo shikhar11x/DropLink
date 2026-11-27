@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Brand from '../components/Brand.jsx';
+import Footer from '../components/Footer.jsx';
 import ThemeToggle from '../components/ThemeToggle.jsx';
 import DropZone from '../components/DropZone.jsx';
 import QrCard from '../components/QrCard.jsx';
@@ -11,13 +12,18 @@ import { uploadFile, deleteFile, errorText } from '../services/api.js';
 // Defined at module level on purpose: a component defined inside SharePage would remount every second.
 function Shell({ children }) {
   return (
-    <main className="mx-auto max-w-2xl space-y-5 px-4 py-8">
-      <header className="rise flex items-center justify-between">
-        <Brand />
-        <ThemeToggle />
-      </header>
-      {children}
-    </main>
+    <div className="flex min-h-screen flex-col">
+      <main className="mx-auto w-full max-w-2xl flex-1 space-y-5 px-4 py-8">
+        <header className="rise flex items-center justify-between">
+          <Brand />
+          <ThemeToggle />
+        </header>
+        {children}
+      </main>
+      <div className="mx-auto w-full max-w-2xl px-4 pb-8">
+        <Footer />
+      </div>
+    </div>
   );
 }
 
