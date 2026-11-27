@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/s/:shareId",
+      "destination": "/index.html"
+    }
+  ]
+}
